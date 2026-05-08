@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><link rel="stylesheet" href="css/style.css"></head><body>import React, { useState, useEffect } from 'react';
+import { CheckCircle, Download, FolderGit2, Braces, Wand2, Copy, FileText, Loader2, ShieldCheck } from 'lucide-react';
+export default function App() {
+  const [rawCode, setRawCode] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [processingStep, setProcessingStep] = useState('');
+  const [downloadUrl, setDownloadUrl] = useState(null);
+  const [downloadBlob, setDownloadBlob] = useState(null);
+  const [jsZipLoaded, setJsZipLoaded] = useState(false);
+  const [generatedFiles, setGeneratedFiles] = useState({ html: '', css: '', js: '' });
+  // Carrega a biblioteca JSZip dinamicamente
+  useEffect(() =&gt; {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+    script.async = true;
+    script.onload = () =&gt; setJsZipLoaded(true);
+    document.body.appendChild(script);
+    return () =&gt; {
+      document.body.removeChild(script);
+    };
+  }, []);
+  // Função para criar atrasos visuais e permitir que o navegador respire (Simulando o "não ter pressa")
+  const delay = (ms) =&gt; new Promise(resolve =&gt; setTimeout(resolve, ms));
+  const processAndSplitCode = async () =&gt; {
+    if (!jsZipLoaded) {
+      alert("Aguarde, a carregar as dependências de sistema...");
+      return;
+    }
+    if (!rawCode.trim()) {
+      alert("Por favor, cole o seu código antes de gerar a pasta.");
+      return;
+    }
+    if (rawCode.includes('import React') || rawCode.includes('export default function')) {
+      alert("Aviso: O sistema detetou código React. Este sistema foi desenhado para analisar HTML estático com </body></html>
